@@ -117,14 +117,49 @@ npm run dev                 # website runs on http://localhost:3000
 
 Open **http://localhost:3000** in your browser.
 
-### Environment files
+### Environment variables
 
-Each `.env.example` file shows what you need to fill in:
+Copy `.env.example` to `.env` in both folders and fill in your own values. Below is what each name controls (no real values are shown).
 
-- **server/.env** — MongoDB URL, Redis URL, JWT secrets, Cloudinary, Stripe, VdoCipher, SMTP email.
-- **client/.env** — API URL (`NEXT_PUBLIC_SERVER_URI`), Socket.io URL, NextAuth secret, optional Google/GitHub login keys.
+**`client/.env`**
 
-> Keep real secret values out of Git — do not commit your `.env` files.
+| Variable | What it is for |
+| --- | --- |
+| `SERVER_URI` | Backend API address used by server-side code (server actions and route handlers). |
+| `NEXT_PUBLIC_SERVER_URI` | Backend API address used by browser-side code and the API client. |
+| `NEXT_PUBLIC_SOCKET_SERVER_URI` | Socket.io server address used for realtime support chat. |
+| `ACCESS_TOKEN_SECRET` | Secret used to verify access tokens in the client middleware. **Must match the server value.** |
+| `ACCESS_TOKEN_EXPIRE` | Access token lifetime in minutes. **Must match the server value.** |
+| `REFRESH_TOKEN_EXPIRE` | Refresh token lifetime in days. **Must match the server value.** |
+| `AUTH_SECRET` | Secret NextAuth uses to sign its session cookie. |
+| `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET` | Google OAuth credentials. Optional — enable "Sign in with Google". |
+| `GITHUB_CLIENT_ID`, `GITHUB_CLIENT_SECRET` | GitHub OAuth credentials. Optional — enable "Sign in with GitHub". |
+
+**`server/.env`**
+
+| Variable | What it is for |
+| --- | --- |
+| `PORT` | Port the Express API listens on. |
+| `NODE_ENV` | Runtime mode (`development` or `production`). Controls error details and cookie security. |
+| `ORIGIN` | Comma-separated frontend URLs allowed by CORS. |
+| `CLIENT_URL` | Frontend address used to build links inside emails (password reset, course links). |
+| `DB_URL` | MongoDB connection string. |
+| `REDIS_URL` | Redis connection string used for caching. |
+| `ACCESS_TOKEN_SECRET` | Secret used to sign access tokens. |
+| `ACCESS_TOKEN_EXPIRE` | How long an access token stays valid. |
+| `REFRESH_TOKEN_SECRET` | Secret used to sign refresh tokens. |
+| `REFRESH_TOKEN_EXPIRE` | How long a refresh token stays valid. |
+| `JWT_SECRET` | Secret used for JWTs in password reset and verification flows. |
+| `JWT_EXPIRES_IN` | Lifetime of those JWTs. |
+| `RESET_TOKEN_EXPIRE` | How long a password reset link stays valid. |
+| `CLOUD_NAME`, `CLOUD_API_KEY`, `CLOUD_API_SECRET` | Cloudinary credentials for image and file uploads. |
+| `STRIPE_PUBLISHABLE_KEY`, `STRIPE_SECRET_KEY`, `STRIPE_WEBHOOK_SECRET` | Stripe keys for checkout and verifying payment webhooks. |
+| `VIDEO_CIPHER_API_SECRET` | VdoCipher API secret for video upload and streaming. |
+| `SMTP_HOST`, `SMTP_PORT`, `SMTP_SERVICE`, `SMTP_MAIL`, `SMTP_PASSWORD` | Email settings used to send password reset and notification emails. |
+| `DEMO_SEED_PASSWORD` | Optional password used by the demo seed script. |
+| `RENDER`, `VERCEL` | Optional hosting flags used to detect a production deployment. |
+
+> Keep real secret values out of Git — do not commit your `.env` files. The token secret and expiry values in `client/.env` and `server/.env` should match so login works correctly.
 
 ### Other commands
 
